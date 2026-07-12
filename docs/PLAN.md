@@ -1,5 +1,12 @@
 # Bable — Scoped Swift Rebuild of GPSBabel for Modern macOS
 
+> **Status (2026-07-12):** Phases 1–5 implemented and verified. One deviation
+> from the architecture below: the app is an SPM executable target
+> (`Sources/BableApp`) assembled into `Bable.app` by `scripts/make-app.sh`,
+> instead of a checked-in Xcode project — simpler, fully scriptable, and
+> everything stays in one `Package.swift`. Remaining nice-to-haves: app icon,
+> FIT write, GUI click-through (blocked here by screen-recording permissions).
+
 ## Context
 
 GPSBabel (gpsbabel.org) is a 25-year-old C/C++ GPS data converter whose packaged macOS app no longer works well on the user's OS (macOS Tahoe / upcoming Golden Gate). Rather than a full 1:1 port (multi-year, GPL-encumbered, full of untestable vendor hardware protocols), the user chose a **scoped native Swift rebuild** covering their actual workflow: **file format conversion** and **track cleanup/filtering**. No GPS-hardware/serial-device support.
