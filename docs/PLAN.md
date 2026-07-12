@@ -14,6 +14,11 @@
 >   GitHub Actions CI (runs the oracle suite via Homebrew gpsbabel and
 >   uploads the app bundle), and five differential oracle tests instead of
 >   the planned harness sketch.
+>
+> **v0.1.1 (2026-07-12):** in-app Help window (⌘? / Help menu / ? button in
+> the filter panel) documenting the filter chain and every filter — purpose,
+> parameters, tips, CLI equivalent. Content is a compile-checked switch over
+> `FilterConfig.Kind`, so new filters can't ship without help text.
 
 ## Context
 

@@ -56,6 +56,9 @@ budget) · gap interpolation · radius and bounding-box include/exclude ·
 reverse · waypoint sort · track merge/split · waypoint↔route↔track transforms.
 Filters chain in order, exactly like `gpsbabel -x`.
 
+Every filter is documented in the app's built-in help (<kbd>⌘?</kbd>):
+purpose, parameters, usage tips, and the matching CLI command.
+
 ## Building from source
 
 ```sh
