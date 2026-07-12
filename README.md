@@ -1,5 +1,7 @@
 # Bable
 
+[![CI](https://github.com/DaveKT/bable/actions/workflows/ci.yml/badge.svg)](https://github.com/DaveKT/bable/actions/workflows/ci.yml)
+
 A native Swift rebuild of the parts of [GPSBabel](https://www.gpsbabel.org) that
 matter for modern workflows: **file format conversion** and **track
 cleanup/filtering**, on macOS Tahoe and later. No Qt, no legacy dependencies —
