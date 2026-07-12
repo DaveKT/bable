@@ -27,7 +27,8 @@ Everything is implemented clean-room from public format specifications
 5. Optionally click **＋ Add** under *Filters* to stack cleanup steps —
    e.g. *Remove duplicates* then *Simplify* with a 10 m error. The counts and
    the map preview update live, and filters apply top-to-bottom (drag to
-   reorder, trash icon to remove).
+   reorder, trash icon to remove). Every filter is documented in the app:
+   press <kbd>⌘?</kbd> or click the **?** next to the Filters heading.
 6. Pick an output format at the bottom, click **Export…** (<kbd>⌘E</kbd>),
    choose where to save. Done.
 

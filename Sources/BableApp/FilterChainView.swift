@@ -4,12 +4,21 @@ import SwiftUI
 /// Editable, reorderable list of filter steps.
 struct FilterChainView: View {
     @Binding var filters: [FilterConfig]
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack {
                 Text("Filters")
                     .font(.headline)
+                Button {
+                    openWindow(id: "help")
+                } label: {
+                    Image(systemName: "questionmark.circle")
+                        .foregroundStyle(.secondary)
+                }
+                .buttonStyle(.borderless)
+                .help("What does each filter do? (⌘?)")
                 Spacer()
                 Menu {
                     ForEach(FilterConfig.Kind.allCases) { kind in
