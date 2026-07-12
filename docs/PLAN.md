@@ -1,11 +1,19 @@
 # Bable — Scoped Swift Rebuild of GPSBabel for Modern macOS
 
-> **Status (2026-07-12):** Phases 1–5 implemented and verified. One deviation
-> from the architecture below: the app is an SPM executable target
-> (`Sources/BableApp`) assembled into `Bable.app` by `scripts/make-app.sh`,
-> instead of a checked-in Xcode project — simpler, fully scriptable, and
-> everything stays in one `Package.swift`. Remaining nice-to-haves: app icon,
-> FIT write, GUI click-through (blocked here by screen-recording permissions).
+> **Status (2026-07-12, end of day):** Shipped. All five phases implemented,
+> verified (user click-through of the GUI included), published public at
+> <https://github.com/DaveKT/bable> with CI and a v0.1.0 release. Checkboxes
+> below mark per-item implementation state; the one open item from the
+> original plan is **basic app preferences** (nothing has needed a setting
+> yet). Deviations from the design as written:
+> - The app is an SPM executable target (`Sources/BableApp`) assembled into
+>   `Bable.app` by `scripts/make-app.sh` — no checked-in Xcode project.
+> - FIT is decoded by our own clean-room reader in
+>   `Sources/BableCore/Formats/FIT.swift`; no community package was needed.
+> - Beyond plan: forest-green app icon drawn by `scripts/make-icon.swift`,
+>   GitHub Actions CI (runs the oracle suite via Homebrew gpsbabel and
+>   uploads the app bundle), and five differential oracle tests instead of
+>   the planned harness sketch.
 
 ## Context
 
@@ -20,10 +28,10 @@ Project home: `/Users/davidkolet-tassara/Github/bable` (empty directory already 
 ## Goals / Non-goals
 
 **Goals**
-- Native macOS app (SwiftUI) + reusable Swift package core, no Qt, no legacy dependencies.
-- Formats: GPX (read/write), KML/KMZ (read/write), TCX (read/write), FIT (read), CSV (read/write, configurable columns), NMEA sentences (read).
-- Filters: duplicate removal, track simplification (Douglas-Peucker), interpolation, radius/bounding filtering, reverse, sort, track split/merge, waypoint↔track↔route transforms.
-- Drag-and-drop conversion UI with filter chain and MapKit preview.
+- [x] Native macOS app (SwiftUI) + reusable Swift package core, no Qt, no legacy dependencies.
+- [x] Formats: GPX (read/write), KML/KMZ (read/write), TCX (read/write), FIT (read), CSV (read/write, configurable columns), NMEA sentences (read).
+- [x] Filters: duplicate removal, track simplification (Douglas-Peucker), interpolation, radius/bounding filtering, reverse, sort, track split/merge, waypoint↔track↔route transforms.
+- [x] Drag-and-drop conversion UI with filter chain and MapKit preview.
 
 **Deferred (out of scope now, but the architecture must not preclude them)**
 - **iOS build**: a future iOS/iPadOS version of the app is anticipated. `BableCore` stays 100% platform-independent (Foundation-only, no AppKit), and the SwiftUI app keeps macOS-specific code (save panels, Finder integration) behind thin, isolated wrappers so views can be shared in a multiplatform target later.
@@ -57,26 +65,28 @@ bable/                          (new git repo, Swift Package + Xcode app)
 ## Implementation phases
 
 **Phase 1 — Core + GPX (first milestone, proves the architecture)**
-1. `git init`, create `docs/` and save this plan as `docs/PLAN.md`, SPM package `BableCore`, model types, protocols, registry.
-2. GPX 1.1 reader/writer (round-trip clean, preserves time/ele; tolerate GPX 1.0 input).
-3. CSV reader/writer with column mapping (lat, lon, ele, time, name).
-4. Test fixtures + round-trip tests; differential test harness comparing output against `gpsbabel` CLI (Homebrew) when present.
+- [x] 1. `git init`, create `docs/` and save this plan as `docs/PLAN.md`, SPM package `BableCore`, model types, protocols, registry.
+- [x] 2. GPX 1.1 reader/writer (round-trip clean, preserves time/ele; tolerate GPX 1.0 input).
+- [x] 3. CSV reader/writer with column mapping (lat, lon, ele, time, name).
+- [x] 4. Test fixtures + round-trip tests; differential test harness comparing output against `gpsbabel` CLI (Homebrew) when present. *(Five oracle tests: GPX round trip, KML both directions, FIT decode of gpsbabel output, TCX accepted by gpsbabel.)*
 
 **Phase 2 — Filters**
-5. Dedupe (position/time), Douglas-Peucker simplify (point-count and error targets, matching gpsbabel's `simplify` semantics), interpolate (time/distance), radius + bbox filters, reverse, sort, split/merge, waypoint↔track↔route transforms.
+- [x] 5. Dedupe (position/time), Douglas-Peucker simplify (point-count and error targets, matching gpsbabel's `simplify` semantics), interpolate (time/distance), radius + bbox filters, reverse, sort, split/merge, waypoint↔track↔route transforms.
 
 **Phase 3 — Remaining formats**
-6. KML write (tracks as `gx:Track`, waypoints as Placemarks), then KML read (subset: Placemark/LineString/gx:Track), KMZ both directions.
-7. TCX read/write (activities → tracks with heart rate/cadence carried in extensions).
-8. FIT read (records → trackpoints; laps optional).
-9. NMEA read (GGA/RMC sentences → track).
+- [x] 6. KML write (tracks as `gx:Track`, waypoints as Placemarks), then KML read (subset: Placemark/LineString/gx:Track), KMZ both directions.
+- [x] 7. TCX read/write (activities → tracks with heart rate/cadence carried in extensions).
+- [x] 8. FIT read (records → trackpoints; laps optional — laps not decoded, records only).
+- [x] 9. NMEA read (GGA/RMC sentences → track).
 
 **Phase 4 — macOS app**
-10. SwiftUI app: drop zone / file open → parsed summary (counts, bounds, date range) → filter chain builder (add/reorder/configure) → MapKit preview → export via save panel with format picker.
-11. Register UTTypes so Finder "Open With" works; app icon; basic preferences.
+- [x] 10. SwiftUI app: drop zone / file open → parsed summary (counts, bounds, date range) → filter chain builder (add/reorder/configure) → MapKit preview → export via save panel with format picker.
+- [x] 11a. Register UTTypes so Finder "Open With" works (via `CFBundleDocumentTypes` in the generated Info.plist).
+- [x] 11b. App icon (`scripts/make-icon.swift` → `assets/Bable.icns`).
+- [ ] 11c. Basic preferences — **not implemented**; nothing has needed a user setting yet.
 
 **Phase 5 — polish/verify**
-12. End-to-end pass over real files from the user; README; optional `bable` CLI target (nice-to-have, trivial once core exists).
+- [x] 12. End-to-end pass over real files (CLI driven + user's GUI click-through); README with quick start; `bable` CLI target (full gpsbabel-style interface, not just the nice-to-have).
 
 ## Verification
 

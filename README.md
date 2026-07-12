@@ -11,6 +11,29 @@ platform-independent core library.
 Everything is implemented clean-room from public format specifications
 (GPSBabel is GPL-2.0; no code was ported).
 
+## Quick start
+
+**Requirements:** macOS 15 or later (Apple Silicon or Intel).
+
+1. Download `Bable-x.y.z.zip` from the
+   [latest release](https://github.com/DaveKT/bable/releases/latest) and unzip it.
+2. The app is not notarized, so the first launch needs one extra step —
+   **right-click `Bable.app` → Open → Open**. (Or clear quarantine once:
+   `xattr -dr com.apple.quarantine Bable.app`.) Every launch after that is normal.
+3. **Drop a GPS file** (GPX, KML, KMZ, TCX, FIT, CSV, or NMEA log) onto the
+   window, or press <kbd>⌘O</kbd>.
+4. The sidebar shows what was loaded (waypoints/routes/tracks, time range);
+   the map shows where it is.
+5. Optionally click **＋ Add** under *Filters* to stack cleanup steps —
+   e.g. *Remove duplicates* then *Simplify* with a 10 m error. The counts and
+   the map preview update live, and filters apply top-to-bottom (drag to
+   reorder, trash icon to remove).
+6. Pick an output format at the bottom, click **Export…** (<kbd>⌘E</kbd>),
+   choose where to save. Done.
+
+A typical first task — shrink a bloated GPS track for sharing: drop the file,
+add *Remove duplicates*, add *Simplify* → point budget → 500, export as GPX.
+
 ## Formats
 
 | Format | Read | Write |
@@ -32,25 +55,43 @@ budget) · gap interpolation · radius and bounding-box include/exclude ·
 reverse · waypoint sort · track merge/split · waypoint↔route↔track transforms.
 Filters chain in order, exactly like `gpsbabel -x`.
 
-## The app
+## Building from source
 
 ```sh
+git clone https://github.com/DaveKT/bable.git && cd bable
 ./scripts/make-app.sh   # builds Bable.app in the repo root
 ```
 
-Drop any supported file on the window, stack filters in the sidebar, watch the
-live MapKit preview, export in your chosen format.
+Requires Xcode (Swift 6+). No third-party dependencies — the first build
+needs no network access.
 
 ## The CLI
 
+Everything the app does is also scriptable:
+
 ```sh
-swift build
-.build/debug/bable -f ride.fit -x simplify,error=5 -x dedupe -F ride.gpx
-.build/debug/bable formats     # capability listing
-.build/debug/bable --help      # filter reference
+swift build -c release
+.build/release/bable -f ride.fit -x simplify,error=5 -x dedupe -F ride.gpx
 ```
 
-Formats are inferred from file extensions; use `-i`/`-o` to override.
+To install it on your PATH:
+
+```sh
+install .build/release/bable /usr/local/bin/
+```
+
+Useful commands:
+
+```sh
+bable formats                       # what can be read/written
+bable --help                        # full filter reference with options
+bable -f track.gpx                  # summarize a file without converting
+bable -f log.nmea -F track.kmz      # formats inferred from extensions
+bable -i gpx -f data.txt -o kml -F out.kml   # ...or forced with -i/-o
+bable -f ride.gpx -x split,time=3600 -F rides.gpx   # split at 1h gaps
+```
+
+Filters chain left to right with repeated `-x`, exactly like gpsbabel.
 
 ## Library
 
