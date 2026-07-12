@@ -16,10 +16,6 @@ let package = Package(
         .target(name: "BableCore"),
         .executableTarget(name: "bable", dependencies: ["BableCore"]),
         .executableTarget(name: "BableApp", dependencies: ["BableCore"]),
-        .testTarget(
-            name: "BableCoreTests",
-            dependencies: ["BableCore"],
-            resources: [.copy("Fixtures")]
-        ),
+        .testTarget(name: "BableCoreTests", dependencies: ["BableCore"]),
     ]
 )
