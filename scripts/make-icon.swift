@@ -1,7 +1,8 @@
 // Draws the Bable app icon and emits Bable.icns.
 // Regenerate with:  swift scripts/make-icon.swift
-// Design: macOS squircle, dusk-blue map gradient with a faint graticule,
+// Design: macOS squircle, forest-green map gradient with a faint graticule,
 // a route polyline traced between a start point and an end waypoint pin.
+// Palette: forest green plate, warm sand route, terracotta pin, gold start.
 
 import AppKit
 import CoreGraphics
@@ -24,7 +25,7 @@ func draw(into ctx: CGContext, scale: CGFloat) {
     ctx.setShadow(offset: CGSize(width: 0, height: -12), blur: 36,
                   color: CGColor(gray: 0, alpha: 0.35))
     ctx.addPath(squircle)
-    ctx.setFillColor(CGColor(red: 0.07, green: 0.14, blue: 0.25, alpha: 1))
+    ctx.setFillColor(CGColor(red: 0.05, green: 0.16, blue: 0.09, alpha: 1))
     ctx.fillPath()
     ctx.restoreGState()
 
@@ -33,10 +34,10 @@ func draw(into ctx: CGContext, scale: CGFloat) {
     ctx.addPath(squircle)
     ctx.clip()
 
-    // Dusk-blue vertical gradient.
+    // Forest-green vertical gradient.
     let colors = [
-        CGColor(red: 0.13, green: 0.32, blue: 0.55, alpha: 1),   // top
-        CGColor(red: 0.05, green: 0.12, blue: 0.28, alpha: 1),   // bottom
+        CGColor(red: 0.18, green: 0.45, blue: 0.26, alpha: 1),   // top: forest canopy
+        CGColor(red: 0.05, green: 0.20, blue: 0.11, alpha: 1),   // bottom: deep pine
     ] as CFArray
     let gradient = CGGradient(colorsSpace: CGColorSpaceCreateDeviceRGB(),
                               colors: colors, locations: [0, 1])!
@@ -65,7 +66,7 @@ func draw(into ctx: CGContext, scale: CGFloat) {
         CGPoint(x: 330, y: 560),
         CGPoint(x: 520, y: 640),
         CGPoint(x: 650, y: 540),
-        CGPoint(x: 760, y: 700),
+        CGPoint(x: 700, y: 610),
     ]
     let path = CGMutablePath()
     path.move(to: route[0])
@@ -80,28 +81,28 @@ func draw(into ctx: CGContext, scale: CGFloat) {
     ctx.setLineCap(.round)
     ctx.setLineJoin(.round)
     ctx.addPath(path)
-    ctx.setStrokeColor(CGColor(red: 0.03, green: 0.08, blue: 0.18, alpha: 0.9))
+    ctx.setStrokeColor(CGColor(red: 0.02, green: 0.11, blue: 0.06, alpha: 0.9))
     ctx.setLineWidth(58)
     ctx.strokePath()
     ctx.addPath(path)
-    ctx.setStrokeColor(CGColor(red: 1.0, green: 0.78, blue: 0.20, alpha: 1))  // amber
+    ctx.setStrokeColor(CGColor(red: 0.95, green: 0.89, blue: 0.72, alpha: 1))  // warm sand
     ctx.setLineWidth(34)
     ctx.strokePath()
 
     // Intermediate trackpoints: segment midpoints lie exactly on the
     // quad-curve path, so dots land on the stroke.
-    ctx.setFillColor(CGColor(red: 1.0, green: 0.92, blue: 0.70, alpha: 1))
+    ctx.setFillColor(CGColor(red: 0.28, green: 0.47, blue: 0.32, alpha: 1))  // moss
     for i in 1..<(route.count - 1) {
         let p = CGPoint(x: (route[i].x + route[i + 1].x) / 2,
                         y: (route[i].y + route[i + 1].y) / 2)
         ctx.fillEllipse(in: CGRect(x: p.x - 13, y: p.y - 13, width: 26, height: 26))
     }
 
-    // Start point: green ring.
+    // Start point: golden ring.
     let start = route[0]
-    ctx.setFillColor(CGColor(red: 0.24, green: 0.78, blue: 0.44, alpha: 1))
+    ctx.setFillColor(CGColor(red: 0.93, green: 0.72, blue: 0.25, alpha: 1))
     ctx.fillEllipse(in: CGRect(x: start.x - 44, y: start.y - 44, width: 88, height: 88))
-    ctx.setFillColor(CGColor(red: 0.92, green: 1.0, blue: 0.95, alpha: 1))
+    ctx.setFillColor(CGColor(red: 1.0, green: 0.97, blue: 0.88, alpha: 1))
     ctx.fillEllipse(in: CGRect(x: start.x - 20, y: start.y - 20, width: 40, height: 40))
 
     // End: classic teardrop map pin, anchored at the route's last point.
@@ -121,10 +122,10 @@ func draw(into ctx: CGContext, scale: CGFloat) {
     ctx.setShadow(offset: CGSize(width: 0, height: -8), blur: 20,
                   color: CGColor(gray: 0, alpha: 0.4))
     ctx.addPath(pin)
-    ctx.setFillColor(CGColor(red: 0.90, green: 0.30, blue: 0.26, alpha: 1))  // red
+    ctx.setFillColor(CGColor(red: 0.80, green: 0.38, blue: 0.21, alpha: 1))  // terracotta
     ctx.fillPath()
     ctx.restoreGState()
-    ctx.setFillColor(CGColor(red: 1, green: 0.94, blue: 0.93, alpha: 1))
+    ctx.setFillColor(CGColor(red: 1, green: 0.95, blue: 0.90, alpha: 1))
     ctx.fillEllipse(in: CGRect(x: head.x - 30, y: head.y - 30, width: 60, height: 60))
 
     ctx.restoreGState()  // squircle clip
