@@ -1,0 +1,6 @@
+.DS_Store
+/.build
+/Bable.app
+xcuserdata/
+DerivedData/
+.swiftpm/
