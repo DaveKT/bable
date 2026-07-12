@@ -43,6 +43,32 @@ struct GPSBabelOracleTests {
         // Waypoint placemarks must survive with their names.
         #expect(parsed.waypoints.contains { $0.name == "Corning" })
     }
+
+    /// The strongest FIT check available without hardware: decode a FIT file
+    /// produced by the reference implementation.
+    @Test func weDecodeGPSBabelFIT() throws {
+        let original = sampleDocument()
+        let ours = try GPXFormat().write(original)
+
+        let fit = try runGPSBabel(input: ours, inFormat: "gpx", outFormat: "garmin_fit")
+        let parsed = try FITFormat().read(fit)
+
+        let originalTrack = original.tracks.flatMap(\.points)
+        let decoded = parsed.tracks.flatMap(\.points)
+        #expect(decoded.count == originalTrack.count)
+        assertSamePositions(decoded, originalTrack)
+        // FIT timestamps are whole seconds since the FIT epoch.
+        #expect(decoded.first?.time == originalTrack.first?.time)
+    }
+
+    @Test func gpsbabelReadsOurTCX() throws {
+        let original = sampleDocument()
+        let tcx = try TCXFormat().write(original)
+
+        let gpx = try runGPSBabel(input: tcx, inFormat: "gtrnctr", outFormat: "gpx")
+        let parsed = try GPXFormat().read(gpx)
+        #expect(parsed.tracks.flatMap(\.points).count == original.tracks.flatMap(\.points).count)
+    }
 }
 
 // MARK: - Harness
