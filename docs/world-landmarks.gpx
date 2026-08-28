@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1"
+     creator="Claude"
+     xmlns="http://www.topografix.com/GPX/1/1"
+     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+     xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+  <metadata>
+    <name>Seven Wonders and Ten Additional Landmarks</name>
+    <desc>New7Wonders of the World (2007 poll) plus ten additional well-known landmarks. Coordinates are WGS84 decimal degrees, approximate to the primary visitor-facing structure or entrance.</desc>
+    <keywords>landmarks, wonders, travel, heritage</keywords>
+  </metadata>
+
+  <!-- New7Wonders of the World -->
+  <wpt lat="40.431908" lon="116.570374">
+    <name>Great Wall of China (Mutianyu)</name>
+    <desc>New7Wonders. Mutianyu section, Huairou District, Beijing, China.</desc>
+    <sym>Monument</sym>
+    <type>Wonder</type>
+  </wpt>
+  <wpt lat="30.328500" lon="35.444400">
+    <name>Petra</name>
+    <desc>New7Wonders. Nabataean rock-cut city, Ma'an Governorate, Jordan. Coordinate at Al-Khazneh (the Treasury).</desc>
+    <sym>Monument</sym>
+    <type>Wonder</type>
+  </wpt>
+  <wpt lat="-22.951900" lon="-43.210500">
+    <name>Christ the Redeemer</name>
+    <desc>New7Wonders. Corcovado Mountain, Rio de Janeiro, Brazil.</desc>
+    <sym>Monument</sym>
+    <type>Wonder</type>
+  </wpt>
+  <wpt lat="-13.163100" lon="-72.545000">
+    <name>Machu Picchu</name>
+    <desc>New7Wonders. Inca citadel, Cusco Region, Peru.</desc>
+    <sym>Monument</sym>
+    <type>Wonder</type>
+  </wpt>
+  <wpt lat="20.682900" lon="-88.568600">
+    <name>Chichen Itza</name>
+    <desc>New7Wonders. Maya city, Yucatan, Mexico. Coordinate at El Castillo (Temple of Kukulcan).</desc>
+    <sym>Monument</sym>
+    <type>Wonder</type>
+  </wpt>
+  <wpt lat="41.890200" lon="12.492200">
+    <name>Colosseum</name>
+    <desc>New7Wonders. Flavian Amphitheatre, Rome, Italy.</desc>
+    <sym>Monument</sym>
+    <type>Wonder</type>
+  </wpt>
+  <wpt lat="27.175100" lon="78.042100">
+    <name>Taj Mahal</name>
+    <desc>New7Wonders. Mausoleum, Agra, Uttar Pradesh, India.</desc>
+    <sym>Monument</sym>
+    <type>Wonder</type>
+  </wpt>
+
+  <!-- Ten additional landmarks -->
+  <wpt lat="29.979200" lon="31.134200">
+    <name>Great Pyramid of Giza</name>
+    <desc>Honorary New7Wonders entry and sole surviving Ancient Wonder. Giza, Egypt.</desc>
+    <sym>Monument</sym>
+    <type>Landmark</type>
+  </wpt>
+  <wpt lat="48.858400" lon="2.294500">
+    <name>Eiffel Tower</name>
+    <desc>Wrought-iron lattice tower, Champ de Mars, Paris, France.</desc>
+    <sym>Monument</sym>
+    <type>Landmark</type>
+  </wpt>
+  <wpt lat="40.689200" lon="-74.044500">
+    <name>Statue of Liberty</name>
+    <desc>Liberty Island, New York Harbor, United States.</desc>
+    <sym>Monument</sym>
+    <type>Landmark</type>
+  </wpt>
+  <wpt lat="51.178900" lon="-1.826200">
+    <name>Stonehenge</name>
+    <desc>Neolithic stone circle, Wiltshire, England, United Kingdom.</desc>
+    <sym>Monument</sym>
+    <type>Landmark</type>
+  </wpt>
+  <wpt lat="-33.856800" lon="151.215300">
+    <name>Sydney Opera House</name>
+    <desc>Bennelong Point, Sydney, New South Wales, Australia.</desc>
+    <sym>Monument</sym>
+    <type>Landmark</type>
+  </wpt>
+  <wpt lat="13.412500" lon="103.866900">
+    <name>Angkor Wat</name>
+    <desc>Khmer temple complex, Siem Reap Province, Cambodia.</desc>
+    <sym>Monument</sym>
+    <type>Landmark</type>
+  </wpt>
+  <wpt lat="37.971500" lon="23.726700">
+    <name>Acropolis of Athens (Parthenon)</name>
+    <desc>Classical citadel, Athens, Greece.</desc>
+    <sym>Monument</sym>
+    <type>Landmark</type>
+  </wpt>
+  <wpt lat="-27.125800" lon="-109.276900">
+    <name>Ahu Tongariki (Easter Island Moai)</name>
+    <desc>Largest ahu on Rapa Nui, Valparaiso Region, Chile.</desc>
+    <sym>Monument</sym>
+    <type>Landmark</type>
+  </wpt>
+  <wpt lat="37.819900" lon="-122.478300">
+    <name>Golden Gate Bridge</name>
+    <desc>Suspension bridge, San Francisco, California, United States.</desc>
+    <sym>Monument</sym>
+    <type>Landmark</type>
+  </wpt>
+  <wpt lat="25.197200" lon="55.274400">
+    <name>Burj Khalifa</name>
+    <desc>Tallest building in the world, Dubai, United Arab Emirates.</desc>
+    <sym>Monument</sym>
+    <type>Landmark</type>
+  </wpt>
+</gpx>

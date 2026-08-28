@@ -11,6 +11,8 @@ platform-independent core library.
 Everything is implemented clean-room from public format specifications
 (GPSBabel is GPL-2.0; no code was ported).
 
+![](docs/screenshots/Bable_Hero.png)
+
 ## Quick start
 
 **Requirements:** macOS 15 or later (Apple Silicon or Intel).
