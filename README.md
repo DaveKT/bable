@@ -115,3 +115,19 @@ If Homebrew `gpsbabel` is installed, differential oracle tests also run,
 comparing Bable's output against GPSBabel's for the same inputs.
 
 Working documents live in [docs/](docs/) — start with [docs/PLAN.md](docs/PLAN.md).
+
+## License
+
+Bable is released under the [MIT License](LICENSE) — free to use, modify, and
+redistribute, including commercially, provided the copyright notice and
+permission notice are retained.
+
+Everything in this repository is original work, written clean-room from public
+format specifications. GPSBabel (GPL-2.0) source was never ported or
+translated; the `gpsbabel` binary is used only as an external differential test
+oracle and no part of it is distributed with Bable.
+
+Two exceptions to the MIT grant: the screenshots in `docs/screenshots/` include
+Apple Maps imagery, which remains subject to Apple's terms, and format names
+such as GPX, KML, TCX, and FIT are referenced only for compatibility. All
+trademarks belong to their respective owners.
